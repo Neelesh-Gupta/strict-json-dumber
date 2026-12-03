@@ -1,0 +1,51 @@
+== part 1
+torch 2.13.0 | numpy 2.3.3 | running on CPU
+
+== part 2
+state 0 | raw top        { (1.00) | valid mass 1.00 | emit        { (1.00) | entropy 0.01 -> 0.00 bits
+state 1 | raw top "answer" (1.00) | valid mass 1.00 | emit "answer" (1.00) | entropy 0.01 -> 0.00 bits
+state 2 | raw top        : (1.00) | valid mass 1.00 | emit        : (1.00) | entropy 0.01 -> 0.00 bits
+state 3 | raw top       It (0.60) | valid mass 0.10 | emit     true (0.60) | entropy 1.40 -> 0.97 bits
+state 4 | raw top        } (1.00) | valid mass 1.00 | emit        } (1.00) | entropy 0.01 -> 0.00 bits
+JSON out: {"answer": true}
+
+== part 3
+   confident hedge: (true, false, hedge) = [0.06, 0.04, 0.9] -> masked (true, false) = (0.60, 0.40)
+      unsure model: (true, false, hedge) = [0.3, 0.2, 0.5] -> masked (true, false) = (0.60, 0.40)
+     genuine 60/40: (true, false, hedge) = [0.6, 0.4, 0.0] -> masked (true, false) = (0.60, 0.40)
+hedge, leans false: (true, false, hedge) = [0.02, 0.08, 0.9] -> masked (true, false) = (0.20, 0.80)
+
+== part 4
+answer | free-form 1st token | P(digit) at token 1 | P(digit) after {"answer": | masked: top digit, P(correct 1st digit), entropy
+   188 |     'To' (0.69)     |              0.0021 |                    0.9993 | 1, 0.31, 0.31, 2.90 bits
+   155 |     'To' (0.53)     |              0.0015 |                    0.9997 | 1, 0.31, 0.31, 2.81 bits
+   136 |     'To' (0.69)     |              0.0022 |                    0.9989 | 1, 0.30, 0.30, 2.89 bits
+    85 |     'To' (0.59)     |              0.0016 |                    0.9998 | 1, 0.30, 0.06, 2.92 bits
+   209 |     'To' (0.69)     |              0.0021 |                    0.9995 | 1, 0.33, 0.17, 2.84 bits
+
+== part 5
+   answer-first:  0/20 correct, 20/20 valid JSON
+reasoning-first: 20/20 correct, 20/20 valid JSON
+Problem 1 (true answer 188): A baker makes 9 trays of 18 cookies. She sells 29 cookies, then bakes 5 more trays of 11 cookies. How many cookies does she have now?
+answer-first   -> {"answer": 12355}
+reasoning-first -> {"reasoning": "The baker initially made 9 trays of 18 cookies, which is a total of 9 * 18 =
+162 cookies. After selling 29 cookies, she has 162 - 29 = 133 cookies left. Then she bakes 5 more trays of 11
+cookies, which is a total of 5 * 11 = 55 cookies. Adding these to the remaining cookies, she has 133 + 55 =
+188 cookies now. The answer is 188. ", "answer": 188}
+
+== part 6
+seq | P_model | P(y | valid) | P_masked | masked / true
+A x | 0.070   | 0.189        | 0.700    | 3.70x
+B x | 0.090   | 0.243        | 0.090    | 0.37x
+B y | 0.090   | 0.243        | 0.090    | 0.37x
+B z | 0.120   | 0.324        | 0.120    | 0.37x
+total variation distance between masked decoding and the true conditional: 0.511
+Monte Carlo, token-by-token masked sampling: P(A x) = 0.702
+
+== part 7
+ no |      canonical BPE | [' "', 'no', '"}']                     | log p =   -1.55 | (reference)
+ no | space forced alone | [' ', '"', 'no', '"}']                 | log p =  -45.08 | 8e+18x less likely
+ no | one char per token | [' ', '"', 'n', 'o', '"', '}']         | log p =  -86.29 | 6e+36x less likely
+yes |      canonical BPE | [' "', 'yes', '"}']                    | log p =   -0.27 | (reference)
+yes | space forced alone | [' ', '"', 'yes', '"}']                | log p =  -44.17 | 1e+19x less likely
+yes | one char per token | [' ', '"', 'y', 'e', 's', '"', '}']    | log p = -117.29 | 7e+50x less likely

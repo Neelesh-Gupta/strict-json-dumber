@@ -1,0 +1,41 @@
+torch 2.13.0 | numpy 2.3.3 | running on CPU
+state 0 | raw top        { (1.00) | valid mass 1.00 | emit        { (1.00) | entropy 0.01 -> 0.00 bits
+state 1 | raw top "answer" (1.00) | valid mass 1.00 | emit "answer" (1.00) | entropy 0.01 -> 0.00 bits
+state 2 | raw top        : (1.00) | valid mass 1.00 | emit        : (1.00) | entropy 0.01 -> 0.00 bits
+state 3 | raw top       It (0.60) | valid mass 0.10 | emit     true (0.60) | entropy 1.40 -> 0.97 bits
+state 4 | raw top        } (1.00) | valid mass 1.00 | emit        } (1.00) | entropy 0.01 -> 0.00 bits
+
+JSON out: {"answer": true}
+answer | free-form 1st token | P(digit) at token 1 | P(digit) after {"answer": | masked: top digit, P(correct 1st digit), entropy
+   188 |     'To' (0.69)     |              0.0021 |                    0.9993 | 1, 0.31, 0.31, 2.90 bits
+   155 |     'To' (0.53)     |              0.0015 |                    0.9997 | 1, 0.31, 0.31, 2.81 bits
+   136 |     'To' (0.69)     |              0.0022 |                    0.9989 | 1, 0.30, 0.30, 2.89 bits
+    85 |     'To' (0.59)     |              0.0016 |                    0.9998 | 1, 0.30, 0.06, 2.92 bits
+   209 |     'To' (0.69)     |              0.0021 |                    0.9995 | 1, 0.33, 0.17, 2.84 bits
+
+== check 1: may a comma end the number?
+true 188 | main code 12355 | comma allowed   123
+true 155 | main code 10500 | comma allowed   105
+true 136 | main code 10098 | comma allowed   100
+true  85 | main code 10500 | comma allowed   105
+true 209 | main code 10935 | comma allowed   109
+true  69 | main code 11080 | comma allowed   110
+true 180 | main code 10000 | comma allowed   100
+true 137 | main code 13050 | comma allowed   130
+true 137 | main code 10058 | comma allowed   100
+true 209 | main code  1075 | comma allowed   107
+true 206 | main code 12600 | comma allowed   126
+true 258 | main code 12000 | comma allowed   120
+true 235 | main code 10000 | comma allowed   100
+true 195 | main code 12600 | comma allowed   126
+true 132 | main code 11760 | comma allowed   117
+true  74 | main code 10000 | comma allowed   100
+true 154 | main code 10058 | comma allowed   100
+true 127 | main code 10080 | comma allowed   100
+true 145 | main code 11588 | comma allowed   115
+true 120 | main code 10500 | comma allowed   105
+main code: 0/20 correct, 19/20 reached the 5-digit limit
+comma allowed: 0/20 correct, 20/20 ended on their own
+
+== check 2: reasoning tokens before the answer
+problem 1: 121 tokens | all 20: 87 to 126

@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph M["Model"]
+        direction TB
+        P["prompt + tokens so far"] --> LLM["LLM forward pass"]
+        LLM --> L["logits l<br/>(|V| = 151,936 for Qwen2.5)"]
+    end
+    subgraph CE["Constraint engine"]
+        direction TB
+        S["FSM state s_t"] --> VV["valid set V_valid(s_t)"]
+        VV --> MK["mask: l_i = -inf<br/>for i not in V_valid"]
+        MK -.->|"never seen downstream"| D["discarded mass 1 − M_t"]
+    end
+    subgraph DEC["Decode"]
+        direction TB
+        R["softmax + renormalise<br/>(divide by M_t)"] ==> Y["sample / argmax y_t"]
+        Y --> T["FSM transition<br/>s_t → s_t+1"]
+    end
+    M -->|"logits"| CE
+    CE ==>|"masked logits"| DEC
+    DEC -->|"append y_t, t ← t+1"| M
+
+    classDef input fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+    classDef process fill:#e5dbff,stroke:#5f3dc4,color:#1a1a1a
+    classDef decision fill:#ffe3e3,stroke:#c92a2a,color:#1a1a1a
+    classDef output fill:#c5f6fa,stroke:#0c8599,color:#1a1a1a
+    classDef storage fill:#fff4e6,stroke:#e67700,color:#1a1a1a
+    class P input
+    class LLM,L,R process
+    class S,VV,MK decision
+    class Y,T output
+    class D storage
