@@ -13,29 +13,29 @@ answer | free-form 1st token | P(digit) at token 1 | P(digit) after {"answer": |
     85 |     'To' (0.59)     |              0.0016 |                    0.9998 | 1, 0.30, 0.06, 2.92 bits
    209 |     'To' (0.69)     |              0.0021 |                    0.9995 | 1, 0.33, 0.17, 2.84 bits
 
-== check 1: may a comma end the number?
-true 188 | main code 12355 | comma allowed   123
-true 155 | main code 10500 | comma allowed   105
-true 136 | main code 10098 | comma allowed   100
-true  85 | main code 10500 | comma allowed   105
-true 209 | main code 10935 | comma allowed   109
-true  69 | main code 11080 | comma allowed   110
-true 180 | main code 10000 | comma allowed   100
-true 137 | main code 13050 | comma allowed   130
-true 137 | main code 10058 | comma allowed   100
-true 209 | main code  1075 | comma allowed   107
-true 206 | main code 12600 | comma allowed   126
-true 258 | main code 12000 | comma allowed   120
-true 235 | main code 10000 | comma allowed   100
-true 195 | main code 12600 | comma allowed   126
-true 132 | main code 11760 | comma allowed   117
-true  74 | main code 10000 | comma allowed   100
-true 154 | main code 10058 | comma allowed   100
-true 127 | main code 10080 | comma allowed   100
-true 145 | main code 11588 | comma allowed   115
-true 120 | main code 10500 | comma allowed   105
-main code: 0/20 correct, 19/20 reached the 5-digit limit
-comma allowed: 0/20 correct, 20/20 ended on their own
+== check 1: does the rule for ending the number change the score?
+true 188 | comma ends it (main code)   123 | only } ends it (old rule) 12355
+true 155 | comma ends it (main code)   105 | only } ends it (old rule) 10500
+true 136 | comma ends it (main code)   100 | only } ends it (old rule) 10098
+true  85 | comma ends it (main code)   105 | only } ends it (old rule) 10500
+true 209 | comma ends it (main code)   109 | only } ends it (old rule) 10935
+true  69 | comma ends it (main code)   110 | only } ends it (old rule) 11080
+true 180 | comma ends it (main code)   100 | only } ends it (old rule) 10000
+true 137 | comma ends it (main code)   130 | only } ends it (old rule) 13050
+true 137 | comma ends it (main code)   100 | only } ends it (old rule) 10058
+true 209 | comma ends it (main code)   107 | only } ends it (old rule)  1075
+true 206 | comma ends it (main code)   126 | only } ends it (old rule) 12600
+true 258 | comma ends it (main code)   120 | only } ends it (old rule) 12000
+true 235 | comma ends it (main code)   100 | only } ends it (old rule) 10000
+true 195 | comma ends it (main code)   126 | only } ends it (old rule) 12600
+true 132 | comma ends it (main code)   117 | only } ends it (old rule) 11760
+true  74 | comma ends it (main code)   100 | only } ends it (old rule) 10000
+true 154 | comma ends it (main code)   100 | only } ends it (old rule) 10058
+true 127 | comma ends it (main code)   100 | only } ends it (old rule) 10080
+true 145 | comma ends it (main code)   115 | only } ends it (old rule) 11588
+true 120 | comma ends it (main code)   105 | only } ends it (old rule) 10500
+comma ends it: 0/20 correct, 0/20 reached the 5-digit limit
+only } ends it: 0/20 correct, 19/20 reached the 5-digit limit
 
 == check 2: reasoning tokens before the answer
 problem 1: 121 tokens | all 20: 87 to 126

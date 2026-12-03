@@ -134,7 +134,10 @@ CLOSERS = {i: c[1:] for i, s in enumerate(pieces)
            if (c := s.removeprefix(" ")).startswith('"') and BRIDGE.startswith(c[1:])}
 REASON_MASK = STRING_OK.clone(); REASON_MASK[list(CLOSERS)] = True    # write text, or close the string
 DIGIT_MASK = torch.zeros_like(STRING_OK); DIGIT_MASK[DIGIT_IDS] = True
-NUMBER_END_MASK = DIGIT_MASK.clone(); NUMBER_END_MASK[CLOSE] = True   # after >= 1 digit, "}" may end it
+# After >= 1 digit the number may end: with a comma if another field follows it, with "}" if it is last.
+COMMAS = [i for i, s in enumerate(pieces) if s.strip() == "," or s.lstrip() == ',"']
+END_MASK = {True: DIGIT_MASK.clone(), False: DIGIT_MASK.clone()}      # keyed by answer_first
+END_MASK[True][COMMAS] = True; END_MASK[False][CLOSE] = True
 
 @torch.no_grad()
 def json_generate(question: str, answer_first: bool, max_reason: int = 200) -> tuple[int, str]:
@@ -147,14 +150,14 @@ def json_generate(question: str, answer_first: bool, max_reason: int = 200) -> t
         if forced:  # syntax the FSM dictates: no choice at all
             nxt = forced.pop(0)
         else:
-            mask = REASON_MASK if phase == "string" else (NUMBER_END_MASK if digits else DIGIT_MASK)
+            mask = REASON_MASK if phase == "string" else (END_MASK[answer_first] if digits else DIGIT_MASK)
             nxt = int(out.logits[0, -1].masked_fill(~mask, float("-inf")).argmax())
             if phase == "string" and (nxt in CLOSERS or len(emitted) >= max_reason):
                 nxt = nxt if nxt in CLOSERS else tok.convert_tokens_to_ids('"')  # close the string ...
                 forced = tok(BRIDGE[len(CLOSERS[nxt]):], add_special_tokens=False).input_ids  # ... force the rest
                 phase = "number"
             elif phase == "number":
-                if nxt == CLOSE or len(digits) == 5:
+                if nxt not in DIGIT_IDS or len(digits) == 5:
                     break
                 digits += str(DIGIT_IDS.index(nxt))
         emitted.append(nxt)

@@ -27,7 +27,7 @@ answer | free-form 1st token | P(digit) at token 1 | P(digit) after {"answer": |
    answer-first:  0/20 correct, 20/20 valid JSON
 reasoning-first: 20/20 correct, 20/20 valid JSON
 Problem 1 (true answer 188): A baker makes 9 trays of 18 cookies. She sells 29 cookies, then bakes 5 more trays of 11 cookies. How many cookies does she have now?
-answer-first   -> {"answer": 12355}
+answer-first   -> {"answer": 123}
 reasoning-first -> {"reasoning": "The baker initially made 9 trays of 18 cookies, which is a total of 9 * 18 =
 162 cookies. After selling 29 cookies, she has 162 - 29 = 133 cookies left. Then she bakes 5 more trays of 11
 cookies, which is a total of 5 * 11 = 55 cookies. Adding these to the remaining cookies, she has 133 + 55 =

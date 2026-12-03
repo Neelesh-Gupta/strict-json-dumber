@@ -73,7 +73,7 @@ Runs 20 word problems twice with the filter on. The two fields are the same; onl
 
 ![Two columns comparing answer-first and reasoning-first JSON, read from top to bottom](results/json_answer_first_vs_reasoning_first.png)
 
-*Drawing based on problem 1. Read each column downwards. The blue bracket marks what the model can look back at when it answers. On the left that is almost nothing. On the right it is the full working. Two labels need care: "~90 reasoning tokens" is wrong, since the check below counts 121 for this problem; and the wrong answer 12355 was cut off by a 5-digit limit. With a fairer ending the model writes 123, which is still wrong.*
+*Drawing based on problem 1. Read each column downwards. The blue bracket marks what the model can look back at when it answers. On the left that is almost nothing. On the right it is the full working. The right column has 121 reasoning tokens, as counted by the check below. The bottom line says "same prompt", but the JSON rules in the prompt also change order.*
 
 | Order | Correct | Valid JSON |
 |---|---|---|
@@ -82,7 +82,7 @@ Runs 20 word problems twice with the filter on. The two fields are the same; onl
 
 **Result:** putting the reasoning first changed the score from 0/20 to 20/20.
 
-**Extra check:** the main code lets an answer-first number end only with `}`. A comma is the natural ending there, because another field follows. `checks/check_number_ending_and_reasoning_length.py` allows the comma too. The score stays 0/20, but every number now ends on its own. In the main code, 19 of the 20 wrong numbers had hit the 5-digit limit.
+**Extra check:** in the main code a comma ends the answer-first number, because another field follows. An earlier version of the code let only `}` end it. `checks/check_number_ending_and_reasoning_length.py` puts that old rule back and compares the two. The score is 0/20 both ways. Under the old rule 19 of the 20 wrong numbers hit the 5-digit limit (problem 1 became 12355). With the comma allowed none do (problem 1 is 123). The check also counts the reasoning tokens: 121 for problem 1, and 87 to 126 across all 20.
 
 ### Part 6: The filter can favour the wrong reply
 
@@ -114,7 +114,7 @@ Scores the same text cut into tokens in three ways.
 - The answer-first run stops after the number, so its output has no reasoning field. Nothing written later could change the answer.
 - The filter makes nearly every output valid by design, so 20/20 valid JSON is expected.
 - Parts 2, 3 and 6 use made-up models to show the idea.
-- The 5-digit limit and the `}`-only ending in the main code affect which wrong numbers appear. The extra check shows they do not change the score.
+- The rule for ending a number affects which wrong numbers appear. The extra check tried two rules, and the score was 0/20 with both.
 
 ## Files
 
@@ -139,4 +139,4 @@ jupyter notebook strict_json_dumber.ipynb
 python checks/check_number_ending_and_reasoning_length.py
 ```
 
-The first run downloads the model (about 1 GB). After that the notebook took about 4 minutes on one laptop. The `.py` file is the same code with cell markers; open it in VS Code to run it part by part. It will not run with plain `python`, because its first part uses a notebook install command.
+The first run downloads the model (about 1 GB). After that the notebook took about 4 minutes in one run and about 12 in another, on the same laptop. The `.py` file is the same code with cell markers; open it in VS Code to run it part by part. It will not run with plain `python`, because its first part uses a notebook install command.
